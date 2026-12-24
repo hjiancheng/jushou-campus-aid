@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+data
+test-results
+playwright-report
+.git
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.log
+docs/screenshots
+~$*

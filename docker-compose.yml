@@ -1,0 +1,21 @@
+name: jushou-campus
+
+services:
+  jushou:
+    build: .
+    container_name: jushou-campus
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATA_DIR: /data
+      AUTO_SEED: "1"
+      COOKIE_SECURE: "false"
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.deepseek.com}
+      AI_MODEL: ${AI_MODEL:-deepseek-chat}
+    volumes:
+      - jushou-data:/data
+
+volumes:
+  jushou-data:
